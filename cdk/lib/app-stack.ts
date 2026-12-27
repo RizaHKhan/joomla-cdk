@@ -20,7 +20,7 @@ import { Platform } from "aws-cdk-lib/aws-ecr-assets";
  *   - Internet-facing ALB, listener on :80, target group with health check on "/"
  *   - IAM execution role, CloudWatch log group, security groups (all created by the pattern)
  */
-export class CdkStack extends Stack {
+export class AppStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
