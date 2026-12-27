@@ -1,0 +1,36 @@
+# app/ is the live Joomla root (mounted at /var/www/html). Joomla core comes from the
+# image, so everything is ignored by default and custom code is allow-listed below.
+#
+# To add an extension: un-ignore its folder (and the parent, which git requires).
+
+/*
+!/.gitignore
+!/.dockerignore
+!/Dockerfile
+
+# --- Site extensions -------------------------------------------------------
+!/components/
+/components/*
+!/components/com_foobar/
+
+!/modules/
+/modules/*
+# !/modules/mod_foobar/
+
+!/templates/
+/templates/*
+# !/templates/mytemplate/
+
+# --- Plugins (one line per plugin: plugins/<group>/<name>) ----------------
+!/plugins/
+/plugins/*
+!/plugins/system/
+/plugins/system/*
+!/plugins/system/foobar/
+
+# --- Administrator extensions ---------------------------------------------
+!/administrator/
+/administrator/*
+!/administrator/components/
+/administrator/components/*
+# !/administrator/components/com_foobar/

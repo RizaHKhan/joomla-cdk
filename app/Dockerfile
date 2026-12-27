@@ -1,7 +1,5 @@
-FROM dwchiang/nginx-php-fpm:latest
+FROM joomla:3.10.12-php8.0-apache
 
-ARG PHP_EXTENSIONS="pdo_mysql bcmath"
-RUN docker-php-ext-install ${PHP_EXTENSIONS}
-
-COPY src /var/www/html
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+# Custom extensions allow-listed in .dockerignore. The entrypoint copies
+# /usr/src/joomla into /var/www/html on first start, so they ship with core.
+COPY . /usr/src/joomla/

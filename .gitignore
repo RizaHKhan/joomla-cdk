@@ -6,13 +6,8 @@ vendor
 .env.*
 !.env.example
 
-# Joomla core is copied into ./app by the container on first start
+# Joomla core in ./app is ignored by app/.gitignore (allow-list)
 
-# app/src/configuration.php
-# app/src/cache/
-# app/src/tmp/
-# app/src/administrator/cache/
-# app/src/administrator/logs/
 
 # AWS CDK
 cdk.out/
@@ -22,4 +17,3 @@ cdk.out/
 .idea/
 .vscode/
 *.log
-/app/src/supervisord.pid

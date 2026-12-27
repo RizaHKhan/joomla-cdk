@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" version="3.10" method="upgrade">
+	<name>plg_system_foobar</name>
+	<author>Riza Khan</author>
+	<creationDate>Dec 2026</creationDate>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>Prints "foobar" at the top of every front-end page.</description>
+	<files>
+		<filename plugin="foobar">foobar.php</filename>
+	</files>
+</extension>

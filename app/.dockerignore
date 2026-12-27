@@ -1,6 +1,11 @@
-Dockerfile
-.dockerignore
-**/supervisord.pid
-**/*.log
-.env
-.env.*
+# Only custom code goes into the image; Joomla core comes from the base image.
+# Exclude everything, then allow-list the same folders as app/.gitignore.
+# (Unlike git, Docker does not need parent folders re-included.)
+
+*
+
+!components/com_foobar
+# !modules/mod_foobar
+# !templates/mytemplate
+!plugins/system/foobar
+# !administrator/components/com_foobar

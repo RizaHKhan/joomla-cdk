@@ -1,30 +1,42 @@
 services:
+
   app:
     build:
       context: ./app
-      args:
-        PHP_EXTENSIONS: "pdo_mysql bcmath intl"
+    restart: always
     ports:
       - 80:80
+    environment:
+      JOOMLA_DB_HOST: db
+      JOOMLA_DB_USER: admin
+      JOOMLA_DB_PASSWORD: password
+      JOOMLA_DB_NAME: joomla_db
+      JOOMLA_SITE_NAME: Joomla
+      JOOMLA_ADMIN_USER: Joomla Hero
+      JOOMLA_ADMIN_USERNAME: admin
+      JOOMLA_ADMIN_PASSWORD: password
+      JOOMLA_ADMIN_EMAIL: joomla@example.com
     volumes:
-      - ./app/src:/var/www/html/
-      - ./app/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./app:/var/www/html
+    networks:
+      - joomla_network
 
-  # db:
-  #   image: mysql:8.4
-  #   restart: unless-stopped
-  #   environment:
-  #     MYSQL_DATABASE: ${DB_NAME:-joomla}
-  #     MYSQL_USER: ${DB_USER:-joomla}
-  #     MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
-  #     MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
-  #   volumes:
-  #     - db_data:/var/lib/mysql
-  #   healthcheck:
-  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
-  #     interval: 10s
-  #     timeout: 5s
-  #     retries: 10
+  db:
+    image: mysql:8.4
+    restart: always
+    environment:
+      MYSQL_DATABASE: joomla_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: password
+      MYSQL_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - joomla_network
 
 volumes:
+  joomla_data:
   db_data:
+
+networks:
+  joomla_network:
