@@ -8,11 +8,11 @@ vendor
 
 # Joomla core is copied into ./app by the container on first start
 
-# app/configuration.php
-# app/cache/
-# app/tmp/
-# app/administrator/cache/
-# app/administrator/logs/
+# app/src/configuration.php
+# app/src/cache/
+# app/src/tmp/
+# app/src/administrator/cache/
+# app/src/administrator/logs/
 
 # AWS CDK
 cdk.out/
@@ -22,4 +22,4 @@ cdk.out/
 .idea/
 .vscode/
 *.log
-/app/supervisord.pid
+/app/src/supervisord.pid

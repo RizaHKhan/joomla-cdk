@@ -1,0 +1,6 @@
+Dockerfile
+.dockerignore
+**/supervisord.pid
+**/*.log
+.env
+.env.*
