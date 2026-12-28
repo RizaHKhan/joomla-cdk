@@ -114,7 +114,7 @@ export class AppStack extends Stack {
           JOOMLA_DB_HOST: rds.dbInstanceEndpointAddress,
           JOOMLA_DB_USER: DB_USER,
           JOOMLA_DB_NAME: DB_NAME,
-          JOOMLA_OVERLAY_CUSTOM: "1", // copy custom extensions onto EFS on every start
+          JOOMLA_SYNC_CUSTOM: "1", // mirror custom extensions onto EFS on every start
         },
         secrets: {
           JOOMLA_DB_PASSWORD: EcsSecret.fromSecretsManager(rds.secret!, "password"),
