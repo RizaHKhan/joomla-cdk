@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM joomla:5.4.12-php8.3-apache
+FROM joomla:6.2.2-php8.5-apache
 
 # Only these client IPs/CIDRs may open /installation (space-separated).
 # Default = private ranges only (localhost + Docker's bridge networks), so nobody on the
