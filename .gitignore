@@ -17,3 +17,4 @@ cdk.out/
 .idea/
 .vscode/
 *.log
+/global-bundle.pem
