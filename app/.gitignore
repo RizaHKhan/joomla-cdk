@@ -27,6 +27,7 @@
 !/plugins/system/
 /plugins/system/*
 !/plugins/system/foobar/
+!/plugins/system/hello/
 
 # --- Administrator extensions ---------------------------------------------
 !/administrator/

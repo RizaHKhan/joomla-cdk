@@ -8,4 +8,5 @@
 # !modules/mod_foobar
 # !templates/mytemplate
 !plugins/system/foobar
+!plugins/system/hello
 # !administrator/components/com_foobar

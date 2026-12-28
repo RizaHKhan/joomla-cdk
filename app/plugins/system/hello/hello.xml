@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_hello</name>
+	<author>Riza Khan</author>
+	<creationDate>Dec 2026</creationDate>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>Adds an "X-Hello: world" HTTP response header to every front-end page.</description>
+	<namespace path="src">Custom\Plugin\System\Hello</namespace>
+	<files>
+		<folder plugin="hello">services</folder>
+		<folder>src</folder>
+	</files>
+</extension>
