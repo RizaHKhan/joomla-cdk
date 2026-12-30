@@ -91,9 +91,10 @@ export class AppStack extends Stack {
 
     const service = new ApplicationLoadBalancedFargateService(this, "PHPApplication", {
       cluster,
-      cpu: 256,
-      memoryLimitMiB: 512,
+      cpu: 512,
+      memoryLimitMiB: 1024,
       desiredCount: 1,
+      enableExecuteCommand: true,
       minHealthyPercent: 100,
       circuitBreaker: { rollback: true },
       healthCheckGracePeriod: Duration.minutes(5), // first start copies Joomla onto EFS
